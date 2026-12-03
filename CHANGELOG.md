@@ -1,3 +1,9 @@
+Unreleased
+----------
+- Moved program validation out of `Program::new` into new
+  `Program::validate` method
+
+
 0.3.0
 -----
 - Introduced `Framebuffer::builder` infrastructure

@@ -1,4 +1,4 @@
-// Copyright (C) 2025 Daniel Mueller <deso@posteo.net>
+// Copyright (C) 2025-2026 Daniel Mueller <deso@posteo.net>
 // SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
 use std::ops::Deref;
@@ -45,16 +45,6 @@ impl Program {
       .iter()
       .for_each(|shader| context.detach_shader(&slf.program, shader));
 
-    // Also perform some basic validation to check whether the program
-    // could actually execute. In a more complex program we may want to
-    // do that at more points in time (potentially before every "draw"
-    // call).
-    let () = context.validate_program(&slf.program).map_err(|log| {
-      // TODO: Should use `String::from_utf8_lossy_owned` once stable.
-      let log = String::from_utf8_lossy(log.as_slice());
-      anyhow!("failed to validate program: {log}")
-    })?;
-
     Ok(slf)
   }
 
@@ -77,6 +67,19 @@ impl Program {
   #[inline]
   pub fn bind(&self) {
     let () = self.context.use_program(&self.program);
+  }
+
+  /// Validate whether the program could execute in the current GL
+  /// state.
+  pub fn validate(&self) -> Result<()> {
+    let result = self.context.validate_program(&self.program);
+    let () = result.map_err(|log| {
+      // TODO: Should use `String::from_utf8_lossy_owned` once stable.
+      let log = String::from_utf8_lossy(log.as_slice());
+      anyhow!("failed to validate program: {log}")
+    })?;
+
+    Ok(())
   }
 }
 
@@ -146,6 +149,7 @@ void main() {{
 
       assert!(program.query_attrib_location("position").is_ok());
       assert!(program.query_attrib_location("foobar").is_err());
+      assert!(program.validate().is_ok());
     })
   }
 }
