@@ -248,6 +248,7 @@ pub enum TexturePixelFormat {
 #[non_exhaustive]
 #[derive(Clone, Copy, Debug)]
 pub enum TextureCompareMode {
+  None = WebGl2RenderingContext::NONE,
   RefToTexture = WebGl2RenderingContext::COMPARE_REF_TO_TEXTURE,
 }
 

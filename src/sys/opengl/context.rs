@@ -266,6 +266,7 @@ pub enum TexturePixelFormat {
 #[non_exhaustive]
 #[derive(Clone, Copy, Debug)]
 pub enum TextureCompareMode {
+  None = gl::NONE,
   RefToTexture = gl::COMPARE_REF_TO_TEXTURE,
 }
 
