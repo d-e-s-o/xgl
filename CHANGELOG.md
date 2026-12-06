@@ -1,5 +1,5 @@
-Unreleased
-----------
+0.4.0
+-----
 - Moved program validation out of `Program::new` into new
   `Program::validate` method
 - Added `sys::TextureCompareMode::None` variant
